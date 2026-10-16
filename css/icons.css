@@ -1,0 +1,115 @@
+
+
+/*  Icon primitive: inherits colour and size from its parent  */
+.ai {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.15em; height: 1.15em; vertical-align: -0.2em;
+  color: inherit; flex-shrink: 0; line-height: 0;
+}
+.ai svg { width: 100%; height: 100%; display: block; }
+
+/* Desktop icons: crisp glass tile with a soft highlight */
+.di-icon-img {
+  color: rgba(255,255,255,.92);
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 22px rgba(0,0,0,.35);
+}
+.di-icon-img .ai { width: 26px; height: 26px; }
+.desktop-icon:hover .di-icon-img { transform: translateY(-2px); }
+.di-label { font-weight: 500; letter-spacing: .1px; }
+
+/* Context menus: icon column, aligned labels */
+.ctx-item { gap: 10px; }
+.ctx-item .ai { width: 16px; height: 16px; opacity: .85; }
+.ctx-item:hover .ai { opacity: 1; }
+#context-menu, #dock-ctx { border-radius: 12px; }
+
+/* Notifications: accent rail and icon badge */
+#notification {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+}
+#notification #notif-icon {
+  width: 30px; height: 30px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(94,129,244,.16); color: #bcd0ff;
+  font-size: 0; flex-shrink: 0;
+}
+#notification #notif-icon .ai { width: 17px; height: 17px; }
+
+/* Topbar tray: keep glyphs consistent */
+.tray-icon { color: var(--text); }
+
+/* Taskbar pills */
+.taskbar-pill .taskbar-pill-icon { display: flex; align-items: center; justify-content: center; }
+.taskbar-pill .taskbar-pill-icon .ai { width: 12px; height: 12px; }
+
+/* Dock: running apps get an accent glow, not just a dot */
+.dock-icon { border-radius: 14px; }
+.dock-icon.active { box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 6px 18px rgba(94,129,244,.35); }
+.dock-icon.active::after { width: 5px; height: 5px; box-shadow: 0 0 8px var(--accent); }
+
+/* Widgets and panels: calmer headings, icon-aligned controls */
+.desktop-widget button { display: inline-flex; align-items: center; justify-content: center; }
+.desktop-widget .ai { width: 14px; height: 14px; }
+
+/* Spotlight rows */
+.sl-row .ai { width: 16px; height: 16px; }
+
+/* Buttons that contain icons */
+.game-btn .ai, .editor-btn .ai, .cam-btn .ai { width: 14px; height: 14px; margin-right: 4px; }
+
+/* Pinned state on app grid */
+.app-pin-btn .ai { width: 12px; height: 12px; }
+
+/* Keyboard focus on menu items */
+.ctx-item:focus-visible { background: var(--accent); outline: none; }
+
+/* ═══════════════════════════════════════
+   v3.3 — App tiles, wallpaper picker
+═══════════════════════════════════════ */
+
+/* App tiles: depth without heavy shadows. Glyph stays crisp on top. */
+.app-icon-img, .dock-icon, .taskbar-pill-icon, .di-icon-img, .sl-row > div:first-child {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -12px 22px rgba(0,0,0,.14), 0 6px 16px rgba(0,0,0,.35);
+}
+.app-icon-img { border-radius: 16px; width: 60px; height: 60px; }
+.app-icon-img svg { width: 38px; height: 38px; }
+.app-icon:hover .app-icon-img { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -12px 22px rgba(0,0,0,.14), 0 10px 26px rgba(94,129,244,.35); }
+.dock-icon { border: 1px solid rgba(255,255,255,.12); }
+.dock-icon svg { width: 30px !important; height: 30px !important; }
+.dock-icon:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 12px 28px rgba(0,0,0,.45); }
+.taskbar-pill-icon svg { width: 13px !important; height: 13px !important; }
+
+/* Wallpaper picker */
+.wp-group-label {
+  font-size: 12px; font-weight: 600; color: var(--text-dim);
+  margin: 4px 0 10px;
+}
+.wp-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-bottom: 18px;
+}
+.wp-tile {
+  position: relative; aspect-ratio: 16 / 10; border-radius: 14px;
+  border: 2px solid transparent; cursor: pointer; overflow: hidden;
+  background-size: cover; padding: 0; text-align: left;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.35);
+  transition: transform .18s ease, border-color .18s ease;
+  font-family: inherit;
+}
+.wp-tile:hover { transform: translateY(-2px); }
+.wp-tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.wp-tile.selected { border-color: #fff; box-shadow: 0 0 0 3px rgba(94,129,244,.6), 0 8px 22px rgba(0,0,0,.45); }
+.wp-tile-label {
+  position: absolute; left: 8px; bottom: 7px; right: 8px;
+  font-size: 11px; font-weight: 600; color: #fff;
+  text-shadow: 0 1px 6px rgba(0,0,0,.7);
+}
+.wp-tile-check {
+  position: absolute; top: 7px; right: 7px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; color: #0b0b1e;
+  display: none; align-items: center; justify-content: center;
+}
+.wp-tile-check .ai { width: 12px; height: 12px; }
+.wp-tile.selected .wp-tile-check { display: flex; }

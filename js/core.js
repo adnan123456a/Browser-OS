@@ -1,8 +1,4 @@
-/* ═══════════════════════════════════════
-   ArcOS — Core JS  v3.0
-   App registry · localStorage · pinning
-   Draggable dock · Alt+Tab switcher
-═══════════════════════════════════════ */
+
 
 const APP_DEFS = [
   { id:'terminal',       name:'Terminal',           cat:'system',       bg:'linear-gradient(145deg,#2d3436,#1a1a2e)', icon:`<svg viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="36" height="28" rx="4" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><polyline points="12,18 20,24 12,30" stroke="#a8ff78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="22" y1="30" x2="34" y2="30" stroke="#a8ff78" stroke-width="2" stroke-linecap="round"/></svg>` },
@@ -56,7 +52,7 @@ const APP_DEFS = [
   { id:'jwt',           name:'JWT Tool',              cat:'dev',           bg:'linear-gradient(145deg,#f97316,#c2410c)', icon:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="5" fill="rgba(255,255,255,.1)" stroke="white" stroke-width="1.5"/><text x="24" y="31" text-anchor="middle" font-size="14" fill="white" font-weight="800" font-family="monospace">JWT</text></svg>` },
 ];
 
-// ─── Global State ─────────────────────────────────────
+//  Global State ─
 const openWindows = {};
 let zCounter     = 100;
 let dragTarget   = null, dragOffX = 0, dragOffY = 0;
@@ -80,7 +76,7 @@ function loadStorage() {
     const accent = localStorage.getItem(LS_ACCENT);
     if (accent) document.documentElement.style.setProperty('--accent', accent);
     const wp = localStorage.getItem(LS_WALLPAPER);
-    if (wp) applyWallpaperStyle(wp);
+    if (wp && !localStorage.getItem('arcos_wallpaper_photo')) applyWallpaperStyle(wp);
   } catch (e) { pinnedApps = [...DEFAULT_PINNED]; dockOrder = [...DEFAULT_PINNED]; }
 }
 
@@ -109,7 +105,7 @@ function pinApp(id) {
   }
 }
 
-// ─── Clock ───────────────────────────────────────────
+//  Clock ─
 function startClock() {
   function tick() {
     const n = new Date();
@@ -120,7 +116,7 @@ function startClock() {
   tick(); setInterval(tick, 1000);
 }
 
-// ─── Dock Builder ─────────────────────────────────────
+//  Dock Builder ─
 function buildDock() {
   const dock = document.getElementById('dock'); if (!dock) return;
   dock.innerHTML = '';
@@ -152,8 +148,8 @@ function buildDock() {
   const sep = document.createElement('div'); sep.className='dock-sep'; dock.appendChild(sep);
   const all = document.createElement('div');
   all.className='dock-icon'; all.title='All Apps';
-  all.style.cssText='background:var(--card);border:1px solid var(--border);color:var(--text)';
-  all.innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="8" height="8" rx="2" opacity=".7"/><rect x="14" y="2" width="8" height="8" rx="2" opacity=".7"/><rect x="2" y="14" width="8" height="8" rx="2" opacity=".7"/><rect x="14" y="14" width="8" height="8" rx="2" opacity=".7"/></svg>`;
+  all.style.cssText='background:linear-gradient(145deg,#3b4a7a,#262f52);color:#fff';
+  all.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>`;
   all.onclick = toggleOverview; dock.appendChild(all);
 }
 
@@ -173,7 +169,7 @@ function showDockCtx(id, e) {
 }
 function hideDockCtx() { document.getElementById('dock-ctx')?.remove(); }
 
-// ─── Overview / App Grid ──────────────────────────────
+//  Overview / App Grid 
 const CAT_LABELS = {all:'All',productivity:'Productivity',dev:'Development',media:'Media',creative:'Creative',internet:'Internet',system:'System',games:'Games'};
 let overviewCat = 'all';
 
@@ -193,7 +189,7 @@ function setOverviewCat(cat) {
   renderAppGrid(document.getElementById('overview-search')?.value||'');
 }
 
-// ─── Paginated App Grid ───────────────────────────────
+//  Paginated App Grid ─
 const APPS_PER_PAGE = 20; // 5 cols × 4 rows (comfortable, centered)
 let currentPage = 0;
 let currentPageApps = [];
@@ -345,7 +341,7 @@ function toggleOverview() {
 }
 function closeOverview() { overviewOpen=false; document.getElementById('overview').classList.remove('active'); }
 
-// ─── Alt+Tab ──────────────────────────────────────────
+//  Alt+Tab 
 let altTabActive=false, altTabIdx=0;
 function showAltTab() {
   const ids = Object.keys(openWindows); if(ids.length<1) return;
@@ -363,7 +359,7 @@ function showAltTab() {
 }
 function closeAltTab() { altTabActive=false; document.getElementById('alttab-sw')?.remove(); altTabIdx=0; }
 
-// ─── Wallpapers ───────────────────────────────────────
+//  Wallpapers 
 const WALLPAPERS = {
   default:   'radial-gradient(ellipse 90% 70% at 20% 60%,rgba(94,129,244,.25) 0,transparent 55%),radial-gradient(ellipse 70% 60% at 80% 10%,rgba(199,125,255,.2) 0,transparent 50%),radial-gradient(ellipse 60% 50% at 50% 90%,rgba(72,207,173,.15) 0,transparent 45%),linear-gradient(155deg,#05050f 0%,#0b0b1e 30%,#10112a 60%,#080f22 100%)',
   aurora:    'linear-gradient(170deg,#020810 0%,#04122a 25%,#062818 45%,#0e1f3a 65%,#180830 85%,#05050f 100%)',

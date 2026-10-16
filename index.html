@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/apps.css">
 <link rel="stylesheet" href="css/games.css">
 <link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/icons.css">
 <style>
 /* ══ TASKBAR ══ */
 #taskbar{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:9990;pointer-events:none;max-width:90vw;flex-wrap:wrap;justify-content:center}
@@ -165,6 +166,7 @@
 </div>
 
 <div class="snap-preview" id="snap-preview"></div>
+<script>setTimeout(function(){var l=document.getElementById("loader");if(l)l.remove();},6000);</script>
 <div id="wallpaper"><div id="wallpaper-photo"></div></div>
 
 <!-- TOP BAR -->
@@ -196,7 +198,7 @@
 
 <!-- OVERVIEW -->
 <div id="overview">
-  <input id="overview-search" type="text" placeholder="🔍  Search apps…" oninput="filterApps(this.value)">
+  <input id="overview-search" type="text" placeholder="Search apps…" oninput="filterApps(this.value)">
   <div id="app-cat-bar"></div>
   <div id="overview-pages-wrap" style="position:relative;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;overflow:hidden">
     <button class="page-arrow" id="page-arrow-left"  onclick="overviewPageStep(-1)">‹</button>
@@ -232,12 +234,13 @@
   <div class="ctx-item" onclick="ctxAction('files')">📁 Open Files</div>
   <div class="ctx-sep"></div>
   <div class="ctx-item" onclick="ctxAction('settings')">⚙️ Settings</div>
-  <div class="ctx-item" onclick="ctxAction('wallpaper')">🎨 Wallpaper</div>
   <div class="ctx-item" onclick="openThemeEditor?.()">🖌 Theme Editor</div>
   <div class="ctx-item" onclick="showLockScreen?.()">🔒 Lock Screen</div>
 </div>
 
+<script src="js/icons.js"></script>
 <script src="js/core.js"></script>
+<script src="js/app-icons.js"></script>
 <script src="js/filesystem.js"></script>
 <script src="js/windows.js"></script>
 <script src="js/terminal.js"></script>
@@ -252,6 +255,7 @@
 <script src="js/apps-mega.js"></script>
 <script src="js/apps-fixes.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/wallpaper.js"></script>
 <script src="js/init.js"></script>
 <!-- Desktop Features -->
 <script src="js/feature-desktops.js"></script>

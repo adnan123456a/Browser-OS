@@ -1,9 +1,6 @@
-/* ═══════════════════════════════════════
-   ArcOS — Tools: Files, Calculator, Clock, SysMon, Settings,
-                  GitHub, JSON Formatter, Markdown, Sticky Notes
-═══════════════════════════════════════ */
+/**/
 
-// ─── FILES ─────────────────────────────────────────────
+//  FILES 
 function buildFiles() {
   return `<div id="files-content">
     <div id="files-sidebar">
@@ -51,7 +48,7 @@ function fileOpen(name) {
   }
 }
 
-// ─── CALCULATOR ────────────────────────────────────────
+//  CALCULATOR ─
 let calcExpr = '';
 function buildCalculator() {
   const btns = [
@@ -85,7 +82,7 @@ function calcClear()    { calcExpr = ''; document.getElementById('calc-result').
 function calcToggle()   { calcExpr = String(-parseFloat(calcExpr)); document.getElementById('calc-result').textContent = calcExpr; }
 function calcPercent()  { calcExpr = String(parseFloat(calcExpr) / 100); document.getElementById('calc-result').textContent = calcExpr; }
 
-// ─── CLOCK ──────────────────────────────────────────────
+//  CLOCK ─
 function buildClock() {
   return `<div id="clock-content">
     <div id="big-clock">00:00:00</div>
@@ -116,7 +113,7 @@ function buildCalendar(now) {
   grid.innerHTML = html;
 }
 
-// ─── SYSTEM MONITOR ────────────────────────────────────
+//  SYSTEM MONITOR 
 function buildSysMon() {
   return `<div id="sysmon-content">
     <div style="margin-bottom:16px">
@@ -153,7 +150,7 @@ function startSysMon() {
   u(); setInterval(u, 1500);
 }
 
-// ─── SETTINGS ──────────────────────────────────────────
+//  SETTINGS 
 // Photo wallpapers used in settings panel
 const SETTINGS_WALLPAPERS = [
   { key:'wp-galaxy',    label:'Galaxy',     url:'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1920&q=85', thumb:'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=600&q=80' },
@@ -193,7 +190,8 @@ function buildSettings() {
       <!-- WALLPAPER -->
       <div class="settings-section active" id="settings-wallpaper">
         <h3 style="margin-bottom:4px">Wallpaper</h3>
-        <p style="font-size:12px;color:var(--text-dim);margin-bottom:16px">Click any photo to apply it as your desktop background.</p>
+        ${wallpaperPresetGridHTML()}
+        <div class="wp-group-label">Photos</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
           ${SETTINGS_WALLPAPERS.map(w=>`
             <div onclick="settingsApplyWallpaper('${w.url}','${w.key}')"
@@ -341,7 +339,7 @@ function switchSettings(id, btn) {
 function changeAccent(c) { document.documentElement.style.setProperty('--accent', c); showNotif('🎨', 'Accent', 'Color updated'); }
 function changeWallpaper(w) { applyWallpaperStyle(w); }
 
-// ─── GITHUB ────────────────────────────────────────────
+//  GITHUB ──
 function buildGithub() {
   const repos = [
     { name:'linux-desktop-browser', desc:'Full GNOME-like Linux desktop in the browser', stars:142, lang:'JavaScript', langColor:'#f1e05a', forks:28 },
@@ -371,7 +369,7 @@ function buildGithub() {
   </div>`;
 }
 
-// ─── JSON FORMATTER ────────────────────────────────────
+//  JSON FORMATTER 
 function buildJsonFormat() {
   return `<div id="jsonformat-content">
     <div id="jsonformat-toolbar">
@@ -428,7 +426,7 @@ function jsonLiveValidate() {
 function jsonClear() { document.getElementById('jsonformat-input').value = ''; document.getElementById('jsonformat-output').textContent = 'Formatted output will appear here…'; document.getElementById('json-status').textContent = ''; }
 function jsonCopy() { navigator.clipboard?.writeText(document.getElementById('jsonformat-output').textContent); showNotif('📋', 'Copied', 'JSON copied to clipboard'); }
 
-// ─── MARKDOWN PREVIEWER ────────────────────────────────
+//  MARKDOWN PREVIEWER ──
 function buildMarkdown() {
   return `<div id="markdown-content">
     <textarea id="markdown-input" placeholder="# Type Markdown here…" oninput="updateMarkdownPreview()"></textarea>
@@ -446,7 +444,7 @@ function updateMarkdownPreview() {
   pre.innerHTML = simpleMarkdown(inp.value);
 }
 
-// ─── STICKY NOTES ──────────────────────────────────────
+//  STICKY NOTES ──
 let stickyCount = 0;
 const STICKY_COLORS = ['#ffd93d','#6bcb77','#ff6b6b','#74b9ff','#fd79a8','#a29bfe','#ffeaa7'];
 function buildSticky() {

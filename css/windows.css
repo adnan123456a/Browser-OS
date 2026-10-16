@@ -1,6 +1,6 @@
-/* ═══════════════════════════════════════
+/* 
    ArcOS — Windows CSS
-═══════════════════════════════════════ */
+ */
 
 .window {
   position: fixed; border-radius: var(--radius);

@@ -1,21 +1,19 @@
-/* ═══════════════════════════════════════
-   ArcOS — Init v3.0
-   Boot · Taskbar · Alt+Tab · Window Snap
-   Drag+Drop · LocalStorage
-═══════════════════════════════════════ */
+
 
 window.addEventListener('DOMContentLoaded', () => {
 
-  // ── Load stored preferences ──
+  //  Load stored preferences 
   loadStorage();
+  if (typeof restoreWallpaper === 'function') restoreWallpaper();
+  else console.warn('ArcOS: js/wallpaper.js did not load. Re-extract the full zip.');
 
-  // ── Build dock from saved order ──
+  //  Build dock from saved order 
   buildDock();
 
-  // ── Clock ──
+  //  Clock 
   startClock();
 
-  // ── Inject keyframe animations ──
+  //  Inject keyframe animations 
   const style = document.createElement('style');
   style.textContent = `
     @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
@@ -26,7 +24,7 @@ window.addEventListener('DOMContentLoaded', () => {
   `;
   document.head.appendChild(style);
 
-  // ── Loader dismiss ──
+  //  Loader dismiss 
   setTimeout(() => {
     const loader = document.getElementById('loader');
     if (loader) {
@@ -40,7 +38,7 @@ window.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => openApp('terminal'), 700);
   }, 2400);
 
-  // ── Prevent back navigation on Backspace ──
+  //  Prevent back navigation on Backspace 
   document.addEventListener('keydown', e => {
     if (e.key === 'Backspace' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'SELECT') {
       e.preventDefault();
@@ -55,7 +53,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'F1') { e.preventDefault(); toggleOverview(); }
   });
 
-  // ── Middle-click windows to close ──
+  //  Middle-click windows to close 
   document.addEventListener('mousedown', e => {
     if (e.button === 1) {
       const win = e.target.closest('.window');
@@ -70,7 +68,7 @@ window.addEventListener('DOMContentLoaded', () => {
   ╚══════════════════════════════════════╝`);
 });
 
-// ─── TASKBAR ─────────────────────────────────────────
+// ─ TASKBAR ─
 function updateTaskbar() {
   const bar = document.getElementById('taskbar'); if (!bar) return;
   bar.innerHTML = '';
@@ -96,7 +94,7 @@ function updateTaskbar() {
   });
 }
 
-// ─── WINDOW SNAP ─────────────────────────────────────
+// ─ WINDOW SNAP ─
 const SNAP_ZONES = {
   left:  { x:0,    y:36,  w:'50vw',          h:'calc(100vh - 36px)' },
   right: { x:'50vw',y:36, w:'50vw',          h:'calc(100vh - 36px)' },
@@ -134,7 +132,7 @@ function applySnap(id, zone) {
   });
 }
 
-// ─── OVERRIDE openApp / closeApp to update taskbar ───
+// ─ OVERRIDE openApp / closeApp to update taskbar ─
 const _openAppOrig = window.openApp;
 window.openApp = function(id) {
   if (_openAppOrig) _openAppOrig(id);
@@ -152,7 +150,7 @@ window.closeApp = function(id) {
   document.getElementById(`dock-${id}`)?.classList.remove('active');
 };
 
-// ─── DRAG with SNAP support ───────────────────────────
+// ─ DRAG with SNAP support ─
 document.addEventListener('mousemove', e => {
   onMouseMove(e);
   if (dragTarget) {
@@ -174,7 +172,7 @@ document.addEventListener('mouseup', e => {
   dragTarget = null;
 });
 
-// ─── DROP FILES ONTO DESKTOP ──────────────────────────
+// ─ DROP FILES ONTO DESKTOP 
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => {
   e.preventDefault();

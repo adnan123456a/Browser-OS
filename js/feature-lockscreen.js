@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════
-   ArcOS — Lock Screen
-   Ctrl+L · Password · Blur wallpaper
-═══════════════════════════════════════ */
+
 
 let lockScreenActive = false;
 
@@ -36,9 +33,6 @@ function buildLockScreen() {
         style="padding:10px 32px;border-radius:30px;border:none;background:linear-gradient(135deg,#5e81f4,#c77dff);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 20px rgba(94,129,244,.4)">
         Unlock →
       </button>
-    </div>
-    <div style="position:absolute;bottom:28px;font-size:11px;color:rgba(255,255,255,.25)">
-      Default password: "arcos" · Change in Settings
     </div>
   `;
   document.body.appendChild(el);

@@ -1,11 +1,6 @@
-/* ═══════════════════════════════════════
-   ArcOS — App Fixes & New Apps
-   Maps (Leaflet) · Browser (proxy) 
-   Camera (enhanced) · JWT · Terminal+
-   Wallpaper image fetcher
-═══════════════════════════════════════ */
 
-// ─── MAPS (Leaflet.js — no iframe blocking) ───────────
+
+//  MAPS (Leaflet.js — no iframe blocking) 
 function buildMaps() {
   return `<div id="maps-content" style="display:flex;flex-direction:column;height:100%;background:#0a0f18">
     <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--win-bar);border-bottom:1px solid var(--border);z-index:1">
@@ -129,7 +124,7 @@ function mapsChangeLayer(key) {
   window._mapsCurrentLayer.addTo(mapsLeaflet);
 }
 
-// ─── BROWSER (proxy-style using Google Translate trick + iframeable sites) ──
+//  BROWSER (proxy-style using Google Translate trick + iframeable sites) 
 function buildBrowser() {
   const quickLinks = [
     { name:'Wikipedia',  url:'https://en.m.wikipedia.org', icon:'📖' },
@@ -264,7 +259,7 @@ function newBrowserTab() { browserTabs.push({url:'',title:'New Tab'}); browserCu
 function closeBrowserTab(i) { if(browserTabs.length>1){browserTabs.splice(i,1);browserCurTab=Math.max(0,i-1);} updateBrowserTabs(); }
 function switchBrowserTab(i) { browserCurTab=i; if(browserTabs[i].url) browserLoad(browserTabs[i].url); else browserHome(); }
 
-// ─── ENHANCED CAMERA ─────────────────────────────────
+//  ENHANCED CAMERA 
 function buildCamera() {
   const filters = [
     ['Normal','none'],['Grayscale','grayscale(100%)'],['Sepia','sepia(80%)'],
@@ -332,7 +327,7 @@ function buildCamera() {
   </div>`;
 }
 
-let cameraStream = null;
+// cameraStream is declared in apps-media.js (removed duplicate declaration)
 let cameraZoom = 1.0;
 let cameraTimerSec = 3;
 let cameraRecorder = null;
@@ -455,7 +450,7 @@ function camClearPhotos() {
 
 function stopCamera() { cameraStream?.getTracks().forEach(t=>t.stop()); }
 
-// ─── JWT DECODER ──────────────────────────────────────
+//  JWT DECODER 
 function buildJwt() {
   return `<div id="jwt-content" style="display:flex;flex-direction:column;height:100%;background:#08080f">
     <div style="display:flex;gap:0;border-bottom:1px solid var(--border);background:var(--win-bar)">
@@ -659,7 +654,7 @@ function jwtVerify() {
   }
 }
 
-// ─── WALLPAPER IMAGES (Unsplash/Picsum) ──────────────
+//  WALLPAPER IMAGES (Unsplash/Picsum) 
 const WALLPAPER_IMAGES = [
   { key:'photo-space',    label:'🌌 Deep Space',   url:'https://picsum.photos/seed/space42/1920/1080' },
   { key:'photo-forest',   label:'🌲 Forest',       url:'https://picsum.photos/seed/forest88/1920/1080' },
@@ -703,7 +698,7 @@ function loadPhotoWallpaper() {
   } catch {}
 }
 
-// ─── REGISTER JWT & SIZES ────────────────────────────
+//  REGISTER JWT & SIZES 
 // JWT is registered in core.js APP_DEFS, sizes go via windows.js getDefaultSize
 const _prevGetSizeFixes = window.getDefaultSize;
 window.getDefaultSize = function(id) {

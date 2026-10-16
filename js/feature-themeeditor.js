@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════
-   ArcOS — Theme Editor
-   Live CSS variables · Presets · Export
-═══════════════════════════════════════ */
+
 
 const THEME_PRESETS = {
   'Arc Dark': {
@@ -226,21 +223,7 @@ function loadSavedTheme() {
   } catch {}
 }
 
-// Add Theme Editor to right-click context menu
-const _teOrigCtxMenu = window.showCtxMenu;
-window.showCtxMenu = function(x, y) {
-  if (_teOrigCtxMenu) _teOrigCtxMenu(x, y);
-  // Inject theme editor option into context menu if not already there
-  const menu = document.getElementById('context-menu');
-  if (menu && !menu.querySelector('[data-te]')) {
-    const item = document.createElement('div');
-    item.className = 'ctx-item';
-    item.dataset.te = '1';
-    item.textContent = '🎨 Theme Editor';
-    item.onclick = () => { hideCtxMenu(); openThemeEditor(); };
-    menu.appendChild(item);
-  }
-};
+// Theme Editor item is in the static context menu (index.html)
 
 window.openThemeEditor = openThemeEditor;
 window.applyThemePreset = applyThemePreset;
